@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comet KWS Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+    
+    <div class="dashboard-container">
+        <div class="glass-card">
+            <h1 class="title">Edge Voice Activator</h1>
+            <p class="subtitle">Keyword: <strong>"Hey Comet!"</strong></p>
+            
+            <div class="orb-container">
+                <div id="orb" class="orb idle"></div>
+                <div id="orb-ring" class="orb-ring"></div>
+            </div>
+            
+            <h2 id="status-text" class="status-text">Listening...</h2>
+            
+            <div class="metrics">
+                <div class="metric-box">
+                    <span class="label">Probability</span>
+                    <span id="prob-value" class="value">0.00%</span>
+                </div>
+                <div class="metric-box">
+                    <span class="label">Latency</span>
+                    <span class="value" style="color: #4ade80;">&lt; 50ms</span>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="threshold-marker"></div>
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <div class="threshold-label">50% Threshold</div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -4,6 +4,42 @@ import serial
 import numpy as np
 import librosa
 import tensorflow as tf
+import threading
+import json
+from http.server import SimpleHTTPRequestHandler, HTTPServer
+
+# ============================================================
+# UI SERVER STATE
+# ============================================================
+ui_state = {
+    "hey_probability": 0.0,
+    "is_detected": False
+}
+
+class UIRequestHandler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == '/status':
+            self.send_response(200)
+            self.send_header('Content-type', 'application/json')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+            self.wfile.write(json.dumps(ui_state).encode())
+        else:
+            if self.path == '/':
+                self.path = '/index.html'
+            super().do_GET()
+
+    def log_message(self, format, *args):
+        pass
+
+def start_ui_server(script_dir):
+    web_dir = os.path.join(script_dir, "web")
+    os.chdir(web_dir)
+    server = HTTPServer(('0.0.0.0', 8000), UIRequestHandler)
+    print("\n" + "=" * 60)
+    print("UI Server Started! Open http://localhost:8000 in your browser")
+    print("=" * 60 + "\n")
+    server.serve_forever()
 
 
 # ============================================================
@@ -21,6 +57,9 @@ BAUD_RATE = 921600
 SCRIPT_DIR = os.path.dirname(
     os.path.abspath(__file__)
 )
+
+ui_thread = threading.Thread(target=start_ui_server, args=(SCRIPT_DIR,), daemon=True)
+ui_thread.start()
 
 MODEL_DIR = os.path.join(
     SCRIPT_DIR,
@@ -817,6 +856,9 @@ try:
             audio_buffer
 
         )
+        
+        ui_state["hey_probability"] = hey_probability
+        ui_state["is_detected"] = False
 
 
         # ----------------------------------------------------
@@ -887,6 +929,7 @@ try:
             print(
                 "🚀🚀🚀 HEY ROBOT DETECTED! 🚀🚀🚀"
             )
+            ui_state["is_detected"] = True
 
 
             print(
